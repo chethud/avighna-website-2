@@ -227,49 +227,11 @@ function Hero() {
   );
 }
 
-type SolutionClient = {
-  id: string;
-  number: string;
-  name: string;
-  category: string;
-  description: string;
-  logo?: string;
-  empty?: boolean;
-};
-
-const solutionClients: SolutionClient[] = [
-  {
-    id: 'adukale',
-    number: '01',
-    name: 'Adukale',
-    category: 'Client',
-    description: '',
-    logo: '/logos/clients/adukale.png',
-  },
-  {
-    id: 'polar-bear',
-    number: '02',
-    name: 'Polar Bear',
-    category: 'Client',
-    description: '',
-    logo: '/logos/clients/polar-bear.png',
-  },
-  {
-    id: 'client-03',
-    number: '03',
-    name: '',
-    category: 'Client',
-    description: '',
-    empty: true,
-  },
-  {
-    id: 'client-04',
-    number: '04',
-    name: '',
-    category: 'Client',
-    description: '',
-    empty: true,
-  },
+const solutionCompanies = [
+  { id: 'avighna', number: '01', name: 'Avighna', logo: '/brand-logo.png' },
+  { id: 'atharva', number: '02', name: 'Atharva Associates', logo: '/logos/atharva-mark.png' },
+  { id: 'ganesh-inc', number: '03', name: 'Ganesh Inc.', logo: '/logos/ganesh-inc-mark.png' },
+  { id: 'asian-apex', number: '04', name: 'Asian Apex & Co.', logo: '/logos/asian-apex-mark.png' },
 ];
 
 const solutionFanLayouts = [
@@ -320,31 +282,23 @@ function Solutions() {
               className="flex w-full snap-x snap-mandatory gap-4 overflow-x-auto pb-3 [-ms-overflow-style:none] [scrollbar-width:none] md:hidden [&::-webkit-scrollbar]:hidden"
               data-testid="solutions-client-scroll"
             >
-              {solutionClients.map((client) => (
+              {solutionCompanies.map((company) => (
                 <div
-                  key={client.id}
-                  className={`solution-client-card snap-center ${client.empty ? 'solution-client-card--empty' : ''}`}
-                  data-testid={`card-solution-client-${client.id}`}
+                  key={company.id}
+                  className="solution-client-card snap-center"
+                  data-testid={`card-solution-client-${company.id}`}
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <span className="font-display text-[2rem] leading-none tracking-[-0.04em] text-[#c6a15b]">{client.number}</span>
-                    <span className="pt-1 text-[9px] font-bold uppercase tracking-[0.16em] text-[#8a7358]">Client</span>
+                    <span className="font-display text-[2rem] leading-none tracking-[-0.04em] text-[#c6a15b]">{company.number}</span>
+                    <span className="pt-1 text-[9px] font-bold uppercase tracking-[0.16em] text-[#8a7358]">Our group</span>
                   </div>
                   <div className="mx-auto mt-5 flex h-24 w-[7.5rem] items-center justify-center rounded-2xl border border-[#e4d8c6] bg-[#fff9ee] p-3 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.6)]">
-                    {client.logo ? (
-                      <img src={client.logo} alt={client.name} className="h-full w-full object-contain" />
-                    ) : null}
+                    <img src={company.logo} alt={company.name} className="h-full w-full object-contain" />
                   </div>
                   <div className="mt-auto pt-6">
                     <h3 className="font-display text-[1.55rem] leading-[1.05] tracking-[-0.03em] text-[#1e3d38]">
-                      {client.empty ? '\u00A0' : client.name}
+                      {company.name}
                     </h3>
-                    {!client.empty && client.category ? (
-                      <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#c6a15b]">{client.category}</p>
-                    ) : null}
-                    {client.description ? (
-                      <p className="mt-3 text-[12.5px] leading-5 text-[#5f6b62]">{client.description}</p>
-                    ) : null}
                   </div>
                 </div>
               ))}
@@ -356,7 +310,7 @@ function Solutions() {
               onMouseLeave={() => setHoveredIndex(null)}
               data-testid="solutions-client-fan"
             >
-              {solutionClients.map((client, index) => {
+              {solutionCompanies.map((company, index) => {
                 const base = solutionFanLayouts[index] ?? solutionFanLayouts[0];
                 const isActive = index === activeIndex;
                 const distance = index - activeIndex;
@@ -372,38 +326,30 @@ function Solutions() {
 
                 return (
                   <div
-                    key={client.id}
+                    key={company.id}
                     role="button"
                     tabIndex={0}
                     onMouseEnter={() => setHoveredIndex(index)}
                     onFocus={() => setHoveredIndex(index)}
-                    className={`solution-client-card solution-fan-card ${client.empty ? 'solution-client-card--empty' : ''}`}
+                    className="solution-client-card solution-fan-card"
                     style={{
                       transform: `translate(-50%, -50%) translateX(${translateX}px) translateY(${translateY}px) rotate(${rotate}deg) scale(${scale})`,
                       zIndex,
                     }}
-                    data-testid={`card-solution-client-${client.id}`}
+                    data-testid={`card-solution-client-${company.id}`}
                     aria-current={isActive ? 'true' : undefined}
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <span className="font-display text-[2.15rem] leading-none tracking-[-0.04em] text-[#c6a15b]">{client.number}</span>
-                      <span className="pt-1.5 text-[9px] font-bold uppercase tracking-[0.16em] text-[#8a7358]">Client</span>
+                      <span className="font-display text-[2.15rem] leading-none tracking-[-0.04em] text-[#c6a15b]">{company.number}</span>
+                      <span className="pt-1.5 text-[9px] font-bold uppercase tracking-[0.16em] text-[#8a7358]">Our group</span>
                     </div>
                     <div className="mx-auto mt-6 flex h-[5.75rem] w-[8.25rem] items-center justify-center rounded-2xl border border-[#e4d8c6] bg-[#fff9ee] p-3 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.65)]">
-                      {client.logo ? (
-                        <img src={client.logo} alt={client.name} className="h-full w-full object-contain" />
-                      ) : null}
+                      <img src={company.logo} alt={company.name} className="h-full w-full object-contain" />
                     </div>
                     <div className="mt-auto pt-7">
                       <h3 className="font-display text-[1.65rem] leading-[1.02] tracking-[-0.03em] text-[#1e3d38]">
-                        {client.empty ? '\u00A0' : client.name}
+                        {company.name}
                       </h3>
-                      {!client.empty && client.category ? (
-                        <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#c6a15b]">{client.category}</p>
-                      ) : null}
-                      {client.description ? (
-                        <p className="mt-3 line-clamp-3 text-[12.5px] leading-5 text-[#5f6b62]">{client.description}</p>
-                      ) : null}
                     </div>
                   </div>
                 );
