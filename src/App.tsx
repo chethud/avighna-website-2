@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Apple, ArrowDownRight, ArrowRight, ArrowUpRight, Beaker, Building2, Candy, Cherry, Citrus, Droplets, Factory, FileText, FlaskConical, GlassWater, Leaf, MessageCircle, Mail, MapPin, Milk, Package, Phone, Sparkles, User, Users, Wheat, type LucideIcon } from 'lucide-react';
+import { Pause, Play, Apple, ArrowDownRight, ArrowRight, ArrowUpRight, Beaker, Building2, Candy, Cherry, Citrus, Droplets, Factory, FileText, FlaskConical, GlassWater, Leaf, MessageCircle, Mail, MapPin, Milk, Package, Phone, Sparkles, User, Users, Wheat, type LucideIcon } from 'lucide-react';
 import { CategoryCard, type CategoryTheme } from '@/components/catalogue/CategoryCard';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { SiteFooter } from '@/components/site-footer';
@@ -631,6 +631,74 @@ function Applications() {
   );
 }
 
+const clientLogos: Record<string, string | undefined> = {
+  'Polar Bear Ice Creams': '/logos/clients/polar-bear.png',
+  'Joy Ice Creams': '/logos/clients/joy.png',
+  'Ideal Ice Creams': '/logos/clients/ideal.png',
+  'GRB Dairy Private Limited': '/logos/clients/grb.png',
+  'Vijaykanta Dairy / Aditya Milk': '/logos/clients/adityaa.png',
+  'Kanti Sweets': '/logos/clients/kanti.png',
+  '123 Noodles': undefined,
+  'Haldirams': '/logos/clients/haldiram.png',
+  'Daadi’s': '/logos/clients/daadis.png',
+  'Prova Flavours India Pvt Ltd': '/logos/clients/prova.png',
+  'INGEX Bioactive Lifesciences Private Limited': '/logos/clients/ingex.svg',
+  'Sparsh Masala': '/logos/clients/sparsh.png',
+  'Kwality Masala': '/logos/clients/kwality.png',
+};
+
+function Clients() {
+  const [paused, setPaused] = useState(false);
+
+  return (
+    <section id="clients" aria-labelledby="clients-title" className="scroll-mt-20 bg-[#fff9ee] py-8 lg:pb-16">
+      <div className="page-container mx-auto max-w-none">
+        <div className="mx-auto max-w-[1920px] overflow-hidden rounded-[1.6rem] bg-[#1e3d38] py-8 lg:rounded-[2rem_5rem_2rem_2rem] lg:py-12">
+          <div className="mb-7 flex items-center justify-between gap-3 px-6 sm:px-10 lg:mb-10 lg:px-14">
+            <div>
+              <p className="eyebrow text-[#e4c16e]">Our clients</p>
+              <h2 id="clients-title" className="mt-3 font-display text-4xl leading-none tracking-[-0.05em] text-[#fff9ee] sm:text-5xl lg:text-[3.25rem]">
+                Brands we <span className="whitespace-nowrap text-[#e4c16e]">work with.</span>
+              </h2>
+            </div>
+            <button
+              type="button"
+              aria-label={paused ? 'Resume scrolling client logos' : 'Pause scrolling client logos'}
+              onClick={() => setPaused(!paused)}
+              className="grid size-11 shrink-0 place-items-center rounded-full border border-[#e4c16e]/60 text-[#e4c16e] hover:bg-white/10 motion-reduce:hidden"
+            >
+              {paused ? <Play size={18} /> : <Pause size={18} />}
+            </button>
+          </div>
+          <div className="overflow-hidden motion-reduce:overflow-x-auto">
+            <div
+              className="flex w-max motion-safe:animate-[marquee_38s_linear_infinite]"
+              style={{ animationPlayState: paused ? 'paused' : 'running' }}
+            >
+              {[0, 1].map(copy => (
+                <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-3 pl-3 sm:gap-5 sm:pl-5 motion-reduce:last:hidden">
+                  {Object.entries(clientLogos).map(([name, logo]) => (
+                    <li
+                      key={name}
+                      className={`flex h-24 w-36 shrink-0 items-center justify-center rounded-2xl p-4 sm:h-32 sm:w-52 sm:p-5 ${name === 'Kanti Sweets' ? 'bg-[#712384]' : 'bg-white'}`}
+                    >
+                      {logo ? (
+                        <img src={logo} alt={name} title={name} className="h-16 w-full min-w-0 object-contain sm:h-[88px]" />
+                      ) : (
+                        <span className="text-center font-display text-xl leading-tight text-[#1e3d38] sm:text-2xl">{name}</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const officeWhatsApp = 'https://wa.me/917019477940';
 
 function enquiryUrl(data: FormData) {
@@ -892,6 +960,7 @@ function Home() {
       <XtendraFeature />
       <DairyFeature />
       <Applications />
+      <Clients />
       <Contact />
       <SiteFooter />
     </main>
