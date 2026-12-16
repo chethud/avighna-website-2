@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Apple, ArrowDownRight, ArrowRight, ArrowUpRight, Beaker, Building2, Candy, Check, Cherry, Citrus, Droplets, Factory, FileText, FlaskConical, GlassWater, Leaf, Lock, Mail, MapPin, Milk, Package, Phone, Sparkles, User, Users, Wheat, type LucideIcon } from 'lucide-react';
+import { Apple, ArrowDownRight, ArrowRight, ArrowUpRight, Beaker, Building2, Candy, Cherry, Citrus, Droplets, Factory, FileText, FlaskConical, GlassWater, Leaf, MessageCircle, Mail, MapPin, Milk, Package, Phone, Sparkles, User, Users, Wheat, type LucideIcon } from 'lucide-react';
 import { CategoryCard, type CategoryTheme } from '@/components/catalogue/CategoryCard';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { SiteFooter } from '@/components/site-footer';
@@ -631,8 +631,24 @@ function Applications() {
   );
 }
 
+const officeWhatsApp = 'https://wa.me/917019477940';
+
+function enquiryUrl(data: FormData) {
+  const message = [
+    'Hello Avighna, I have an ingredient enquiry.',
+    '',
+    'Name: ' + data.get('name'),
+    'Company: ' + data.get('company'),
+    'Work email: ' + data.get('email'),
+    'Product or application:',
+    data.get('application'),
+  ].join('\n');
+
+  return officeWhatsApp + '?text=' + encodeURIComponent(message);
+}
+
 function Contact() {
-  const [sent, setSent] = useState(false);
+
 
   const valueProps = [
     { icon: Leaf, label: 'Real ingredient solutions' },
@@ -705,8 +721,9 @@ function Contact() {
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#2f4f48] bg-[#1a3531] text-[#e4c16e] transition-colors group-hover:border-[#e4c16e]/50">
                 <Phone size={13} strokeWidth={1.75} />
               </span>
-              +91 70194 77940 / 099169 17517
+              Office · +91 70194 77940
             </a>
+            <a href="tel:09916917517" className="block pl-11 text-sm text-[#e8efe6] hover:text-[#e4c16e]">099169 17517</a>
             <p className="flex max-w-[400px] items-start gap-3 text-sm leading-5 text-[#d0dad3]">
               <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#2f4f48] bg-[#1a3531] text-[#e4c16e]">
                 <MapPin size={13} strokeWidth={1.75} />
@@ -750,28 +767,10 @@ function Contact() {
           {/* Form card */}
           <div className="relative z-10 pb-8 pt-2 sm:pb-10 lg:flex lg:h-full lg:items-center lg:justify-start lg:py-10 xl:pl-2 xl:pr-0">
             <div className="contact-form-card w-full rounded-[1.5rem] border border-[#eadfce] bg-[#fff9ee] p-5 shadow-[0_28px_60px_-28px_rgba(10,28,24,0.55)] sm:p-6 lg:max-w-[520px] lg:p-7">
-              {sent ? (
-                <div className="flex min-h-[240px] flex-col items-center justify-center text-center text-[#1e3d38] sm:min-h-[340px]">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#e4c16e]">
-                    <Check size={22} />
-                  </div>
-                  <h3 className="mt-5 font-display text-3xl tracking-[-0.04em]">Message received.</h3>
-                  <p className="mt-3 max-w-[300px] text-sm leading-6 text-[#68736b]">
-                    Ashita will be in touch to understand your application.
-                  </p>
-                  <button
-                    onClick={() => setSent(false)}
-                    className="mt-6 text-xs font-bold uppercase tracking-[0.12em] text-[#e2602c]"
-                    data-testid="button-send-another"
-                  >
-                    Send another message
-                  </button>
-                </div>
-              ) : (
                 <form
                   onSubmit={(event) => {
                     event.preventDefault();
-                    setSent(true);
+                    window.location.assign(enquiryUrl(new FormData(event.currentTarget)));
                   }}
                   className="space-y-3.5 text-[#1e3d38]"
                   data-testid="form-contact"
@@ -781,7 +780,7 @@ function Contact() {
                       Get in touch
                     </h3>
                     <p className="mt-2 text-[13px] leading-5 text-[#68736b]">
-                      Share a few details and our team will get back to you.
+                      Review your details in WhatsApp, then tap Send to reach our office.
                     </p>
                   </div>
 
@@ -860,14 +859,14 @@ function Contact() {
                     className="group mt-0.5 flex h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#e2602c] text-sm font-bold text-[#fff9ee] shadow-[0_12px_28px_-12px_rgba(226,96,44,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d45524] hover:shadow-[0_18px_36px_-14px_rgba(226,96,44,0.85)]"
                     data-testid="button-submit-contact"
                   >
-                    Start the conversation
+                    Continue to WhatsApp
                     <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
                   </button>
 
                   <div className="flex flex-col gap-2 pt-0.5 text-[11px] text-[#8a7a68] sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                     <span className="inline-flex items-center gap-1.5">
-                      <Lock size={12} strokeWidth={1.75} className="text-[#a89278]" />
-                      Your information is safe with us.
+                      <MessageCircle size={12} strokeWidth={1.75} className="text-[#a89278]" />
+                      <a href={officeWhatsApp} className="hover:underline">WhatsApp +91 70194 77940</a>
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <Leaf size={12} strokeWidth={1.75} className="text-[#a89278]" />
@@ -875,7 +874,6 @@ function Contact() {
                     </span>
                   </div>
                 </form>
-              )}
             </div>
           </div>
         </div>
