@@ -1,5 +1,5 @@
 import Privacy from '@/pages/privacy';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Pause, Play, Apple, ArrowDownRight, ArrowRight, ArrowUpRight, Beaker, Building2, Candy, Cherry, Citrus, Droplets, Factory, FileText, FlaskConical, GlassWater, Leaf, MessageCircle, Mail, MapPin, Milk, Package, Phone, Sparkles, User, Users, Wheat, type LucideIcon } from 'lucide-react';
 import { CategoryCard, type CategoryTheme } from '@/components/catalogue/CategoryCard';
@@ -248,6 +248,35 @@ const solutionFanLayouts = [
 ] as const;
 
 function Solutions() {
+  const mobileCards = useRef<HTMLDivElement>(null);
+  const [cardsPaused, setCardsPaused] = useState(false);
+
+  useEffect(() => {
+    const row = mobileCards.current;
+    if (!row || cardsPaused) return;
+    const mobile = window.matchMedia('(width < 768px) and (prefers-reduced-motion: no-preference)');
+    let timer: number;
+    function schedule() {
+      window.clearTimeout(timer);
+      if (!mobile.matches || !row || document.hidden) return;
+      timer = window.setTimeout(() => {
+        const end = row.scrollWidth - row.clientWidth;
+        const step = row.children[1].getBoundingClientRect().left - row.children[0].getBoundingClientRect().left;
+        row.scrollTo({ left: row.scrollLeft >= end - 2 ? 0 : row.scrollLeft + step, behavior: 'smooth' });
+        schedule();
+      }, 3200);
+    }
+    schedule();
+    mobile.addEventListener('change', schedule);
+    document.addEventListener('visibilitychange', schedule);
+    row.addEventListener('scroll', schedule);
+    return () => {
+      window.clearTimeout(timer);
+      mobile.removeEventListener('change', schedule);
+      document.removeEventListener('visibilitychange', schedule);
+      row.removeEventListener('scroll', schedule);
+    };
+  }, [cardsPaused]);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const activeIndex = hoveredIndex ?? 0;
 
@@ -272,7 +301,7 @@ function Solutions() {
             </div>
           </div>
 
-          <div className="relative flex min-w-0 items-center justify-center overflow-visible">
+          <div className="relative flex min-w-0 items-center justify-center overflow-visible max-md:motion-safe:pb-10">
             <svg
               className="pointer-events-none absolute -right-2 top-0 hidden h-36 w-36 text-[#e4c16e]/18 xl:block"
               viewBox="0 0 160 160"
@@ -285,13 +314,14 @@ function Solutions() {
 
             {/* Mobile: horizontal scroll stack */}
             <div
+              ref={mobileCards}
               className="flex w-full snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] md:hidden [&::-webkit-scrollbar]:hidden"
               data-testid="solutions-client-scroll"
             >
               {solutionCompanies.map((company) => (
                 <div
                   key={company.id}
-                  className="solution-client-card snap-center"
+                  className="solution-client-card snap-start"
                   data-testid={`card-solution-client-${company.id}`}
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -309,6 +339,15 @@ function Solutions() {
                 </div>
               ))}
             </div>
+
+            <button
+              type="button"
+              className="absolute bottom-0 right-1 z-10 grid size-9 border border-[#55726b] place-items-center rounded-full bg-[#1e3d38] text-[#e4c16e] shadow-md md:hidden motion-reduce:hidden"
+              aria-label={cardsPaused ? 'Resume company cards' : 'Pause company cards'}
+              onClick={() => setCardsPaused(value => !value)}
+            >
+              {cardsPaused ? <Play size={15} /> : <Pause size={15} />}
+            </button>
 
             {/* Desktop / tablet: fanned playing-card deck */}
             <div
