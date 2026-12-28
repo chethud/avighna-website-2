@@ -168,20 +168,20 @@ function Hero() {
   return (
     <section id="top" className="noise relative overflow-hidden bg-[#f4eadb] pt-4 lg:min-h-[700px] lg:pt-8">
       <div className="absolute -right-36 -top-40 h-[540px] w-[540px] rounded-full bg-[#e8bb68]/25 blur-3xl" />
-      <div className="mx-auto grid page-container max-w-none items-center gap-6 pb-10 lg:grid-cols-[0.46fr_0.54fr] lg:gap-12 xl:gap-16 lg:pb-16">
+      <div className="mx-auto grid page-container max-w-none items-center gap-6 pb-10 max-sm:min-h-[calc(100svh-7.5rem)] max-sm:grid-rows-[auto_minmax(196px,1fr)] max-sm:gap-3 max-sm:pb-3 lg:grid-cols-[0.46fr_0.54fr] lg:gap-12 xl:gap-16 lg:pb-16">
         <div className="relative z-10 max-w-[680px]">
-          <div className="reveal mb-3 lg:mb-5">
+          <div className="reveal mb-3 max-sm:mb-2 lg:mb-5">
             <span className="eyebrow text-[#e2602c]">Ingredient solutions / Bengaluru</span>
           </div>
-          <h1 className="reveal reveal-delay-1 font-display text-[clamp(2.75rem,11vw,7.7rem)] leading-[0.88] tracking-[-0.065em] text-[#1d2522]" data-testid="heading-hero">
+          <h1 className="reveal reveal-delay-1 max-sm:text-[min(11.5vw,6svh)] max-sm:leading-[0.96] font-display text-[clamp(2.75rem,11vw,7.7rem)] leading-[0.88] tracking-[-0.065em] text-[#1d2522]" data-testid="heading-hero">
             Ingredients<br />
             <span className="text-[#e2602c]">That Make</span><br />
             Better Products.
           </h1>
-          <p className="reveal reveal-delay-2 mt-5 max-w-[450px] text-[15px] leading-6 text-[#53605a] lg:mt-8 lg:text-[17px] lg:leading-7">
+          <p className="reveal reveal-delay-2 mt-5 max-sm:mt-3 max-sm:text-sm max-sm:leading-5 max-w-[450px] text-[15px] leading-6 text-[#53605a] lg:mt-8 lg:text-[17px] lg:leading-7">
             A product-led partner for food, dairy, beverage, pharmaceutical, and nutraceutical manufacturers.
           </p>
-          <div className="reveal reveal-delay-3 mt-6 grid grid-cols-[1fr_1.15fr] gap-2 whitespace-nowrap sm:flex sm:flex-wrap sm:gap-2.5 lg:mt-9 lg:gap-3">
+          <div className="reveal reveal-delay-3 mt-6 max-sm:mt-3 grid grid-cols-[1fr_1.15fr] gap-2 whitespace-nowrap sm:flex sm:flex-wrap sm:gap-2.5 lg:mt-9 lg:gap-3">
             <Link href="/solutions" className="group flex items-center justify-center gap-1 sm:gap-3 rounded-full bg-[#e2602c] min-h-11 px-1 py-3 text-[clamp(10px,3vw,13px)] sm:px-5 sm:py-3.5 sm:text-sm font-bold text-[#fff9ee] transition-all hover:-translate-y-1 hover:bg-[#cb4c20] lg:px-6 lg:py-4" data-testid="button-hero-solutions">
               Explore solutions <ArrowDownRight size={17} className="max-[359px]:hidden max-sm:size-3.5 transition-transform group-hover:translate-y-0.5 group-hover:rotate-[-15deg]" />
             </Link>
@@ -189,7 +189,7 @@ function Hero() {
               Start a conversation <Phone size={15} className="max-[359px]:hidden max-sm:size-3.5" />
             </button>
           </div>
-          <div className="mt-7 flex items-center justify-between border-t border-[#d9c7af] pt-4 text-xs font-semibold text-[#697069] sm:justify-start sm:gap-6 lg:mt-12 lg:pt-5">
+          <div className="mt-7 max-sm:mt-3 max-sm:pt-2 flex items-center justify-between border-t border-[#d9c7af] pt-4 text-xs font-semibold text-[#697069] sm:justify-start sm:gap-6 lg:mt-12 lg:pt-5">
             <span>Food</span>
             <span className="size-1 rounded-full bg-[#e2602c]" />
             <span>Dairy</span>
@@ -199,20 +199,20 @@ function Hero() {
           </div>
         </div>
 
-        <div className="relative mx-auto h-[380px] w-full max-w-[760px] sm:h-[480px] lg:h-[640px] lg:max-w-none">
-          <div className="absolute right-0 top-0 h-[78%] w-[76%] overflow-hidden rounded-[6rem_1.25rem_1.25rem_1.25rem] border-[5px] border-[#fff4e4] shadow-[0_22px_50px_rgba(87,56,25,0.18)] sm:rounded-[10rem_1.5rem_1.5rem_1.5rem] sm:border-[7px] lg:h-[445px]">
+        <div className="relative mx-auto h-full max-sm:max-h-[390px] w-full max-w-[760px] sm:h-[480px] lg:h-[640px] lg:max-w-none">
+          <div className="absolute right-0 top-0 h-[78%] w-[76%] max-sm:w-[84%] overflow-hidden rounded-[6rem_1.25rem_1.25rem_1.25rem] border-[5px] border-[#fff4e4] shadow-[0_22px_50px_rgba(87,56,25,0.18)] sm:rounded-[10rem_1.5rem_1.5rem_1.5rem] sm:border-[7px] lg:h-[445px]">
             <img src="/generated/hero.jpg" alt="Specialty ingredients and finished product applications" className="h-full w-full object-cover object-right" data-testid="img-hero-ingredients" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#1a2a24]/90 via-[#1a2a24]/45 to-transparent" />
-            <div className="absolute bottom-5 left-[30%] right-4 z-10 drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)] sm:bottom-8 sm:left-[38%] sm:right-5 lg:bottom-10">
+            <div className="absolute bottom-5 left-[30%] right-4 max-sm:bottom-3 max-sm:left-[39%] max-sm:right-2 z-10 drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)] sm:bottom-8 sm:left-[38%] sm:right-5 lg:bottom-10">
               <p className="eyebrow text-[#fff9ee]/85">Applications</p>
-              <p className="mt-1 font-display text-xl leading-tight text-[#e2602c] sm:text-2xl">Complete flavour systems</p>
+              <p className="mt-1 font-display text-xl leading-tight text-[#e2602c] max-sm:text-base max-sm:text-[#ffcf81] sm:text-2xl">Complete flavour systems</p>
             </div>
           </div>
           <div className="absolute bottom-0 left-0 z-[1] h-[48%] w-[47%] overflow-hidden rounded-[1.25rem_3.5rem_1.25rem_1.25rem] border-[5px] border-[#f4eadb] shadow-[0_17px_35px_rgba(87,56,25,0.2)] sm:rounded-[1.5rem_5.5rem_1.5rem_1.5rem] sm:border-[7px] lg:h-[285px]">
             <img src="/generated/food.jpg" alt="Crisp fried food and cooking oil" className="h-full w-full object-cover" data-testid="img-hero-food" />
           </div>
-          <div className="absolute bottom-14 right-[6%] flex h-20 w-20 rotate-6 flex-col items-center justify-center rounded-full bg-[#1e3d38] text-center text-[#fff9ee] shadow-lg sm:bottom-20 sm:right-[9%] sm:h-28 sm:w-28">
-            <span className="font-display text-[1.25rem] leading-none tracking-[-0.02em] sm:text-[1.65rem]">No.1</span>
+          <div className="absolute bottom-14 right-[6%] max-sm:bottom-0 max-sm:right-[18%] max-sm:size-[clamp(54px,8svh,72px)] flex h-20 w-20 rotate-6 flex-col items-center justify-center rounded-full bg-[#1e3d38] text-center text-[#fff9ee] shadow-lg sm:bottom-20 sm:right-[9%] sm:h-28 sm:w-28">
+            <span className="font-display text-[1.25rem] max-sm:text-base leading-none tracking-[-0.02em] sm:text-[1.65rem]">No.1</span>
             <span className="mt-0.5 text-[7px] font-bold uppercase tracking-[0.12em] sm:mt-1 sm:text-[9px]">speciality<br />partner</span>
           </div>
         </div>
