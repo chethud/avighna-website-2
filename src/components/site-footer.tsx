@@ -1,6 +1,8 @@
-import { ArrowRight, Instagram, Linkedin, MapPin, Phone, Youtube } from 'lucide-react';
+import { ArrowRight, Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from 'lucide-react';
 import { Link } from 'wouter';
 import { BrandWordmark } from '@/components/brand-wordmark';
+
+const footerEmail = 'ashita@avighnacs.in';
 
 function scrollToSection(id: string) {
   const el = document.getElementById(id);
@@ -95,6 +97,10 @@ export function SiteFooter() {
             <Phone size={14} className="text-[#ea632b]" strokeWidth={1.85} />
             +91 94833 89387
           </a>
+          <a href={`mailto:${footerEmail}`} className="mt-2 flex w-fit items-center gap-2 text-sm font-medium text-[#f5efe4]">
+            <Mail size={14} className="text-[#ea632b]" strokeWidth={1.85} />
+            {footerEmail}
+          </a>
 
           <p className="mt-2 flex items-start gap-2 text-[12px] leading-5 text-[#a9bbb4]">
             <MapPin size={13} className="mt-0.5 shrink-0 text-[#ea632b]" strokeWidth={1.85} />
@@ -154,6 +160,12 @@ export function SiteFooter() {
                     <Phone size={13} strokeWidth={1.85} />
                   </span>
                   +91 94833 89387
+                </a>
+                <a href={`mailto:${footerEmail}`} className="flex w-fit items-center gap-3 text-[15px] text-[#f5efe4] transition-colors hover:text-[#ea632b]">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#ea632b] text-[#f5efe4]">
+                    <Mail size={13} strokeWidth={1.85} />
+                  </span>
+                  {footerEmail}
                 </a>
                 <p className="flex max-w-[290px] items-start gap-3 text-[14px] leading-6 text-[#a9bbb4]">
                   <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#ea632b] text-[#f5efe4]">
@@ -262,6 +274,12 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
+      <nav aria-label="Privacy and legal" className="relative flex flex-wrap justify-center gap-x-6 gap-y-3 border-t border-white/15 px-5 py-5 text-sm text-[#f5efe4] [&_a:hover]:underline">
+        <a href="/privacy">Privacy policy</a>
+        <a href="/privacy#cookies">Cookies</a>
+        <a href="/privacy#requests">Privacy requests &amp; grievances</a>
+        <a href="/privacy#terms">Website terms</a>
+      </nav>
     </footer>
   );
 }

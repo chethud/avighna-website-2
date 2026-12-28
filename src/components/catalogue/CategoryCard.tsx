@@ -30,7 +30,7 @@ type CategoryCardProps = {
   offerings: CategoryOffering[];
   theme: CategoryTheme;
   delayMs?: number;
-  onSelectOffering: () => void;
+  onSelectOffering: (label: string) => void;
   testId?: string;
 };
 
@@ -116,7 +116,7 @@ export function CategoryCard({
             icon={item.icon}
             iconAccentClassName={theme.icon}
             rowClassName={theme.row}
-            onSelect={onSelectOffering}
+            onSelect={() => onSelectOffering(item.label)}
             testId={testId ? `button-product-${testId.replace('group-ingredients-', '')}-${index}` : undefined}
           />
         ))}

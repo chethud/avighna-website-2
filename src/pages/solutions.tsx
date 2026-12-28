@@ -15,7 +15,6 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { SiteFooter } from '@/components/site-footer';
-import { SiteHeader } from '@/components/site-header';
 
 type SolutionCard = {
   title: string;
@@ -138,7 +137,6 @@ const shell = 'mx-auto w-[min(1440px,calc(100%-6vw))] max-w-none';
 export default function SolutionsPage() {
   return (
     <main className="bg-[#F6F0E4] font-[Manrope,ui-sans-serif,system-ui,sans-serif] text-[#17201D]">
-      <SiteHeader />
 
       <section className="relative overflow-hidden pb-6 pt-8 lg:pb-2 lg:pt-12">
         <div

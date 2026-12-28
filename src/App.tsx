@@ -1,3 +1,4 @@
+import Privacy from '@/pages/privacy';
 import { useState, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Pause, Play, Apple, ArrowDownRight, ArrowRight, ArrowUpRight, Beaker, Building2, Candy, Cherry, Citrus, Droplets, Factory, FileText, FlaskConical, GlassWater, Leaf, MessageCircle, Mail, MapPin, Milk, Package, Phone, Sparkles, User, Users, Wheat, type LucideIcon } from 'lucide-react';
@@ -180,16 +181,21 @@ function Hero() {
           <p className="reveal reveal-delay-2 mt-5 max-w-[450px] text-[15px] leading-6 text-[#53605a] lg:mt-8 lg:text-[17px] lg:leading-7">
             A product-led partner for food, dairy, beverage, pharmaceutical, and nutraceutical manufacturers.
           </p>
-          <div className="reveal reveal-delay-3 mt-6 flex flex-wrap gap-2.5 lg:mt-9 lg:gap-3">
-            <Link href="/solutions" className="group flex items-center gap-3 rounded-full bg-[#e2602c] px-5 py-3.5 text-sm font-bold text-[#fff9ee] transition-all hover:-translate-y-1 hover:bg-[#cb4c20] lg:px-6 lg:py-4" data-testid="button-hero-solutions">
-              Explore solutions <ArrowDownRight size={17} className="transition-transform group-hover:translate-y-0.5 group-hover:rotate-[-15deg]" />
+          <div className="reveal reveal-delay-3 mt-6 grid grid-cols-[1fr_1.15fr] gap-2 whitespace-nowrap sm:flex sm:flex-wrap sm:gap-2.5 lg:mt-9 lg:gap-3">
+            <Link href="/solutions" className="group flex items-center justify-center gap-1 sm:gap-3 rounded-full bg-[#e2602c] min-h-11 px-1 py-3 text-[clamp(10px,3vw,13px)] sm:px-5 sm:py-3.5 sm:text-sm font-bold text-[#fff9ee] transition-all hover:-translate-y-1 hover:bg-[#cb4c20] lg:px-6 lg:py-4" data-testid="button-hero-solutions">
+              Explore solutions <ArrowDownRight size={17} className="max-[359px]:hidden max-sm:size-3.5 transition-transform group-hover:translate-y-0.5 group-hover:rotate-[-15deg]" />
             </Link>
-            <button onClick={() => scrollToId('contact')} className="flex items-center gap-2 rounded-full border border-[#bfab92] px-5 py-3.5 text-sm font-bold text-[#1e3d38] transition-colors hover:border-[#e2602c] hover:text-[#e2602c] lg:px-6 lg:py-4" data-testid="button-hero-contact">
-              Start a conversation <Phone size={15} />
+            <button onClick={() => scrollToId('contact')} className="flex items-center justify-center gap-1 sm:gap-2 rounded-full border border-[#bfab92] min-h-11 px-1 py-3 text-[clamp(10px,3vw,13px)] sm:px-5 sm:py-3.5 sm:text-sm font-bold text-[#1e3d38] transition-colors hover:border-[#e2602c] hover:text-[#e2602c] lg:px-6 lg:py-4" data-testid="button-hero-contact">
+              Start a conversation <Phone size={15} className="max-[359px]:hidden max-sm:size-3.5" />
             </button>
           </div>
-          <div className="mt-7 flex items-center gap-6 border-t border-[#d9c7af] pt-4 text-xs font-semibold text-[#697069] lg:mt-12 lg:pt-5">
-            <span>Food</span><span className="h-1 w-1 rounded-full bg-[#e2602c]" /><span>Dairy</span><span className="h-1 w-1 rounded-full bg-[#e2602c]" /><span>Pharma</span><span className="h-1 w-1 rounded-full bg-[#e2602c]" />
+          <div className="mt-7 flex items-center justify-between border-t border-[#d9c7af] pt-4 text-xs font-semibold text-[#697069] sm:justify-start sm:gap-6 lg:mt-12 lg:pt-5">
+            <span>Food</span>
+            <span className="size-1 rounded-full bg-[#e2602c]" />
+            <span>Dairy</span>
+            <span className="size-1 rounded-full bg-[#e2602c]" />
+            <span>Pharma</span>
+            <span className="hidden size-1 rounded-full bg-[#e2602c] sm:block" />
           </div>
         </div>
 
@@ -253,11 +259,11 @@ function Solutions() {
             <div className="eyebrow text-[#e4c16e]">What we solve</div>
             <h2 className="mt-3 max-w-[450px] font-display text-[2.35rem] leading-[0.98] tracking-[-0.05em] sm:text-5xl lg:mt-5 lg:text-6xl" data-testid="heading-solutions">Ingredients in.<br /><span className="text-[#e4c16e]">Better products</span> out.</h2>
             <p className="mt-4 max-w-[390px] text-[14px] leading-6 text-[#c3d0c5] lg:mt-7 lg:text-[15px] lg:leading-7">The right ingredient changes everything downstream — from process performance to the product on the shelf.</p>
-            <div className="mt-6 flex flex-wrap gap-2 lg:mt-10">
+            <div className="mt-6 flex gap-1 sm:flex-wrap sm:gap-2 lg:mt-10">
               {industries.map((industry) => (
                 <span
                   key={industry.id}
-                  className="rounded-full border border-[#55726b] px-3.5 py-2.5 text-xs font-bold text-[#cfdbd0] lg:px-4 lg:py-3"
+                  className="flex items-center justify-center rounded-full border border-[#55726b] px-1 py-2.5 text-center text-[clamp(10px,2.8vw,12px)] font-bold leading-tight text-[#cfdbd0] max-sm:grow sm:px-3.5 sm:text-xs lg:px-4 lg:py-3"
                   data-testid={`label-solution-${industry.id}`}
                 >
                   {industry.label}
@@ -279,7 +285,7 @@ function Solutions() {
 
             {/* Mobile: horizontal scroll stack */}
             <div
-              className="flex w-full snap-x snap-mandatory gap-4 overflow-x-auto pb-3 [-ms-overflow-style:none] [scrollbar-width:none] md:hidden [&::-webkit-scrollbar]:hidden"
+              className="flex w-full snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] md:hidden [&::-webkit-scrollbar]:hidden"
               data-testid="solutions-client-scroll"
             >
               {solutionCompanies.map((company) => (
@@ -289,14 +295,14 @@ function Solutions() {
                   data-testid={`card-solution-client-${company.id}`}
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <span className="font-display text-[2rem] leading-none tracking-[-0.04em] text-[#c6a15b]">{company.number}</span>
+                    <span className="font-display text-2xl leading-none tracking-[-0.04em] text-[#c6a15b]">{company.number}</span>
                     <span className="pt-1 text-[9px] font-bold uppercase tracking-[0.16em] text-[#8a7358]">Our group</span>
                   </div>
-                  <div className="mx-auto mt-5 flex h-24 w-[7.5rem] items-center justify-center rounded-2xl border border-[#e4d8c6] bg-[#fff9ee] p-3 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.6)]">
-                    <img src={company.logo} alt={company.name} className="h-full w-full object-contain" />
+                  <div className="relative my-3 min-h-0 w-full flex-1 rounded-2xl border border-[#e4d8c6] bg-[#fff9ee] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.6)]">
+                    <img src={company.logo} alt={company.name} className="absolute inset-0 size-full object-contain p-3" />
                   </div>
-                  <div className="mt-auto pt-6">
-                    <h3 className="font-display text-[1.55rem] leading-[1.05] tracking-[-0.03em] text-[#1e3d38]">
+                  <div className="text-center">
+                    <h3 className="font-display text-xl leading-[1.05] tracking-[-0.03em] text-[#1e3d38]">
                       {company.name}
                     </h3>
                   </div>
@@ -343,11 +349,11 @@ function Solutions() {
                       <span className="font-display text-[2.15rem] leading-none tracking-[-0.04em] text-[#c6a15b]">{company.number}</span>
                       <span className="pt-1.5 text-[9px] font-bold uppercase tracking-[0.16em] text-[#8a7358]">Our group</span>
                     </div>
-                    <div className="mx-auto mt-6 flex h-[5.75rem] w-[8.25rem] items-center justify-center rounded-2xl border border-[#e4d8c6] bg-[#fff9ee] p-3 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.65)]">
-                      <img src={company.logo} alt={company.name} className="h-full w-full object-contain" />
+                    <div className="relative my-5 min-h-0 w-full flex-1 rounded-2xl border border-[#e4d8c6] bg-[#fff9ee] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.65)]">
+                      <img src={company.logo} alt={company.name} className="absolute inset-0 size-full object-contain p-3" />
                     </div>
-                    <div className="mt-auto pt-7">
-                      <h3 className="font-display text-[1.65rem] leading-[1.02] tracking-[-0.03em] text-[#1e3d38]">
+                    <div className="text-center">
+                    <h3 className="font-display text-[1.65rem] leading-[1.02] tracking-[-0.03em] text-[#1e3d38]">
                         {company.name}
                       </h3>
                     </div>
@@ -362,7 +368,11 @@ function Solutions() {
   );
 }
 
-function Catalogue() {
+type ProductProps = { onProduct: (product: string) => void };
+
+const products = [...ingredientGroups.flatMap(group => group.items.map(item => item.label)), 'XTENDRA 06'];
+
+function Catalogue({ onProduct }: ProductProps) {
   return (
     <section id="catalogue" className="bg-[#f7f0e4] py-7 lg:py-12">
       <div className="mx-auto page-container max-w-none">
@@ -384,7 +394,7 @@ function Catalogue() {
               offerings={group.items}
               theme={group.theme}
               delayMs={groupIndex * 90}
-              onSelectOffering={() => scrollToId('contact')}
+              onSelectOffering={onProduct}
               testId={`group-ingredients-${groupIndex}`}
             />
           ))}
@@ -419,7 +429,7 @@ function Catalogue() {
   );
 }
 
-function XtendraFeature() {
+function XtendraFeature({ onProduct }: ProductProps) {
   const benefits = [
     { icon: Droplets, title: 'Extends', label: 'Oil life' },
     { icon: Leaf, title: 'Preserves', label: 'Food quality' },
@@ -490,7 +500,7 @@ function XtendraFeature() {
           </div>
 
           <button
-            onClick={() => scrollToId('contact')}
+            onClick={() => onProduct('XTENDRA 06')}
             className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#e95b28] px-5 py-3.5 text-[15px] font-bold text-[#fff9ee] transition-colors hover:bg-[#d14f20]"
             data-testid="button-xtendra-learn-more"
           >
@@ -515,7 +525,7 @@ function XtendraFeature() {
   );
 }
 
-function DairyFeature() {
+function DairyFeature({ onProduct }: ProductProps) {
   const stats = [
     { value: '0.35%', label: 'Dosage required' },
     { value: 'Soft', label: 'Spongy paneer' },
@@ -577,7 +587,7 @@ function DairyFeature() {
           </div>
 
           <button
-            onClick={() => scrollToId('contact')}
+            onClick={() => onProduct('EZENTIAL 4001 Coagulant')}
             className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#e2602c] px-5 py-3.5 text-[14px] font-bold text-[#fff9ee] transition-colors hover:bg-[#cb4c20]"
             data-testid="button-dairy-enquiry"
           >
@@ -651,7 +661,7 @@ function Clients() {
   const [paused, setPaused] = useState(false);
 
   return (
-    <section id="clients" aria-labelledby="clients-title" className="scroll-mt-20 bg-[#fff9ee] py-8 lg:pb-16">
+    <section id="clients" aria-labelledby="clients-title" className="bg-[#fff9ee] py-8 lg:pb-16">
       <div className="page-container mx-auto max-w-none">
         <div className="mx-auto max-w-[1920px] overflow-hidden rounded-[1.6rem] bg-[#1e3d38] py-8 lg:rounded-[2rem_5rem_2rem_2rem] lg:py-12">
           <div className="mb-7 flex items-center justify-between gap-3 px-6 sm:px-10 lg:mb-10 lg:px-14">
@@ -708,14 +718,16 @@ function enquiryUrl(data: FormData) {
     'Name: ' + data.get('name'),
     'Company: ' + data.get('company'),
     'Work email: ' + data.get('email'),
-    'Product or application:',
+    'Product: ' + (data.get('product') || 'General enquiry'),
+    'Application:',
     data.get('application'),
   ].join('\n');
 
   return officeWhatsApp + '?text=' + encodeURIComponent(message);
 }
 
-function Contact() {
+function Contact({ product, onProduct }: ProductProps & { product: string }) {
+  const [consented, setConsented] = useState(false);
 
 
   const valueProps = [
@@ -838,6 +850,7 @@ function Contact() {
                 <form
                   onSubmit={(event) => {
                     event.preventDefault();
+                    if (!consented) return;
                     window.location.assign(enquiryUrl(new FormData(event.currentTarget)));
                   }}
                   className="space-y-3.5 text-[#1e3d38]"
@@ -905,6 +918,22 @@ function Contact() {
                   </div>
 
                   <div>
+                    <label htmlFor="product" className="eyebrow text-[#8d6d4b]">Product</label>
+                    <div className={fieldShell}>
+                      <select
+                        id="product"
+                        name="product"
+                        value={product}
+                        onChange={event => onProduct(event.target.value)}
+                        className="w-full min-w-0 bg-transparent px-3.5 py-2.5 text-[14px]"
+                      >
+                        <option value="">General enquiry</option>
+                        {products.map(name => <option key={name} value={name}>{name}</option>)}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
                     <label htmlFor="application" className="eyebrow text-[#8d6d4b]">
                       What are you making?
                     </label>
@@ -922,9 +951,26 @@ function Contact() {
                     </div>
                   </div>
 
+                  <p className="text-[13px] leading-5 text-[#425951]">
+                    Continuing shares your name, company, work email, product and message with WhatsApp to prepare a draft. Avighna receives your message and phone number when you tap Send. Please leave out sensitive details.{' '}
+                    <a className="font-semibold underline" href="/privacy" target="_blank" rel="noopener noreferrer">Privacy notice</a>
+                  </p>
+                  <label className="flex cursor-pointer items-start gap-3 py-1 text-[13px] leading-5 text-[#425951]">
+                    <input
+                      type="checkbox"
+                      name="consent"
+                      required
+                      checked={consented}
+                      onChange={event => setConsented(event.target.checked)}
+                      className="mt-0.5 size-4 shrink-0 cursor-pointer accent-[#1e3d38]"
+                    />
+                    I agree to share these details with WhatsApp and Avighna so Avighna can respond to my enquiry.
+                  </label>
+
                   <button
                     type="submit"
-                    className="group mt-0.5 flex h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#e2602c] text-sm font-bold text-[#fff9ee] shadow-[0_12px_28px_-12px_rgba(226,96,44,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d45524] hover:shadow-[0_18px_36px_-14px_rgba(226,96,44,0.85)]"
+                    disabled={!consented}
+                    className="group mt-0.5 flex disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#e2602c] text-sm font-bold text-[#fff9ee] shadow-[0_12px_28px_-12px_rgba(226,96,44,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d45524] hover:shadow-[0_18px_36px_-14px_rgba(226,96,44,0.85)]"
                     data-testid="button-submit-contact"
                   >
                     Continue to WhatsApp
@@ -934,11 +980,11 @@ function Contact() {
                   <div className="flex flex-col gap-2 pt-0.5 text-[11px] text-[#8a7a68] sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                     <span className="inline-flex items-center gap-1.5">
                       <MessageCircle size={12} strokeWidth={1.75} className="text-[#a89278]" />
-                      <a href={officeWhatsApp} className="hover:underline">WhatsApp +91 70194 77940</a>
+                      WhatsApp +91 70194 77940
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <Leaf size={12} strokeWidth={1.75} className="text-[#a89278]" />
-                      Building better products together.
+                      <a className="underline" href="mailto:ashita@avighnacs.in">Email us instead</a>
                     </span>
                   </div>
                 </form>
@@ -951,17 +997,22 @@ function Contact() {
 }
 
 function Home() {
+  const [product, setProduct] = useState('');
+  function selectProduct(name: string) {
+    setProduct(name);
+    scrollToId('contact');
+  }
+
   return (
     <main>
-      <SiteHeader />
       <Hero />
       <Solutions />
-      <Catalogue />
-      <XtendraFeature />
-      <DairyFeature />
+      <Catalogue onProduct={selectProduct} />
+      <XtendraFeature onProduct={selectProduct} />
+      <DairyFeature onProduct={selectProduct} />
       <Applications />
       <Clients />
-      <Contact />
+      <Contact product={product} onProduct={setProduct} />
       <SiteFooter />
     </main>
   );
@@ -972,6 +1023,7 @@ function Router() {
     <RoutedErrorBoundary>
       <Switch>
         <Route path="/" component={Home} />
+        <Route path="/privacy" component={Privacy} />
         <Route path="/about" component={About} />
         <Route path="/solutions" component={SolutionsPage} />
         <Route path="/companies/:slug" component={CompanyPage} />
@@ -991,6 +1043,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+          <SiteHeader />
           <Router />
         </WouterRouter>
         <Toaster />

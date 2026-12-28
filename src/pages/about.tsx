@@ -1,19 +1,15 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import { Link } from 'wouter';
 import {
   ArrowRight,
   BarChart3,
   Building2,
-  ChevronRight,
   Globe2,
   Handshake,
-  Menu,
   Network,
   Settings2,
   Users,
-  X,
 } from 'lucide-react';
-import { BrandWordmark } from '@/components/brand-wordmark';
 import { SiteFooter } from '@/components/site-footer';
 
 type Company = {
@@ -84,10 +80,6 @@ const companies: Company[] = [
 
 function scrollToId(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-function goHomeSection(id: string) {
-  window.location.assign(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/#${id}`);
 }
 
 function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
@@ -163,133 +155,6 @@ function HeroCollage() {
   );
 }
 
-function GroupHeader() {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, [open]);
-
-  const nav = [
-    { label: 'Home', action: () => { window.location.assign(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/`); } },
-    { label: 'About Us', action: () => scrollToId('about-avighna'), active: true },
-    { label: 'Our Companies', action: () => scrollToId('companies') },
-    { label: 'Solutions', action: () => { window.location.assign(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/solutions`); } },
-    { label: 'Catalogue', action: () => goHomeSection('catalogue') },
-    { label: 'Applications', action: () => goHomeSection('applications') },
-    { label: 'Contact', action: () => goHomeSection('contact') },
-  ];
-
-  return (
-    <>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 border-b border-[#e5d8c4]/50 bg-[#F6F0E4]/96 text-[#17201D] backdrop-blur-md transition-shadow ${
-          scrolled ? 'shadow-[0_6px_22px_rgba(23,32,29,0.05)]' : ''
-        }`}
-      >
-        <div className="relative z-[60] mx-auto flex page-container max-w-none items-center gap-3 py-3 sm:gap-4 sm:py-4">
-          <Link href="/" className="shrink-0 transition-opacity hover:opacity-80" data-testid="link-avighna-brand">
-            <BrandWordmark />
-          </Link>
-
-          <nav className="mx-auto hidden items-center gap-5 lg:gap-6 xl:gap-7 xl:flex" aria-label="About navigation">
-            {nav.map((item) => (
-              <button
-                key={item.label}
-                onClick={item.action}
-                className={`relative text-[13px] font-semibold tracking-[-0.01em] transition-colors hover:text-[#F26522] ${
-                  item.active ? 'text-[#F26522]' : 'text-[#2f3b37]'
-                }`}
-                data-testid={`button-about-nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
-              >
-                {item.label}
-                {item.active && <span className="absolute -bottom-1.5 left-0 h-[2px] w-full rounded-full bg-[#F26522]" />}
-              </button>
-            ))}
-          </nav>
-
-          <div className="ml-auto flex items-center gap-2 xl:ml-0">
-            <button
-              onClick={() => goHomeSection('contact')}
-              className="hidden items-center gap-2 rounded-full bg-[#F26522] px-5 py-2.5 text-[12.5px] font-bold text-white transition-colors hover:bg-[#de5518] md:inline-flex"
-              data-testid="button-about-lets-connect"
-            >
-              Let&apos;s Connect <ArrowRight size={13} />
-            </button>
-            <button
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#063F38] text-white xl:hidden"
-              onClick={() => setOpen(!open)}
-              aria-expanded={open}
-              aria-controls="about-mobile-menu"
-              aria-label={open ? 'Close navigation' : 'Open navigation'}
-              data-testid="button-about-mobile-menu"
-            >
-              {open ? <X size={17} /> : <Menu size={17} />}
-            </button>
-          </div>
-        </div>
-
-        {open && (
-          <div className="fixed inset-0 z-50 xl:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
-            <button
-              type="button"
-              className="absolute inset-0 bg-[#063F38]/45 backdrop-blur-[2px]"
-              aria-label="Close navigation overlay"
-              onClick={() => setOpen(false)}
-            />
-            <nav
-              id="about-mobile-menu"
-              className="absolute right-3 top-[5rem] w-[min(17.5rem,calc(100%-1.5rem))] max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-2xl border border-[#e5d8c4] bg-[#F6F0E4] p-2 shadow-[0_24px_60px_rgba(23,32,29,0.22)] sm:right-4 sm:top-[6rem] sm:max-h-[calc(100dvh-6.5rem)]"
-              aria-label="Mobile about navigation"
-            >
-              {nav.map((item) => (
-                <button
-                  key={item.label}
-                  onClick={() => {
-                    item.action();
-                    setOpen(false);
-                  }}
-                  className={`flex w-full items-center justify-between rounded-xl px-3 py-3.5 text-left text-sm font-semibold transition-colors hover:bg-[#efe6d6] ${
-                    item.active ? 'text-[#F26522]' : 'text-[#17201D]'
-                  }`}
-                >
-                  {item.label}
-                  <ChevronRight size={14} className="text-[#C6A15B]" />
-                </button>
-              ))}
-              <button
-                onClick={() => {
-                  goHomeSection('contact');
-                  setOpen(false);
-                }}
-                className="mt-1 flex w-full items-center justify-center gap-2 rounded-full bg-[#F26522] py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#de5518]"
-                data-testid="button-about-mobile-connect"
-              >
-                Let&apos;s Connect <ArrowRight size={14} />
-              </button>
-            </nav>
-          </div>
-        )}
-      </header>
-      {/* Spacer so fixed header does not cover page content */}
-      <div className="h-[80px] sm:h-[96px]" aria-hidden />
-    </>
-  );
-}
-
 function CompaniesSection() {
   return (
     <section id="companies" className="relative overflow-hidden bg-[#F6F0E4] py-16 lg:py-[72px]">
@@ -349,7 +214,6 @@ function CompaniesSection() {
 export default function About() {
   return (
     <main className="bg-[#F6F0E4] font-[Manrope,ui-sans-serif,system-ui,sans-serif] text-[#17201D]">
-      <GroupHeader />
 
       {/* HERO — fills first viewport under sticky header */}
       <section className="relative overflow-hidden bg-[#063F38] text-[#F6F0E4]">

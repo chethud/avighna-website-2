@@ -37,6 +37,12 @@ export function SiteHeader() {
 
   useEffect(() => {
     setOpen(false);
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) {
+      target.scrollIntoView({ behavior: 'instant' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
   }, [location]);
 
   useEffect(() => {
@@ -75,7 +81,7 @@ export function SiteHeader() {
             </Link>
           )}
 
-          <nav className="mx-auto hidden items-center gap-6 md:flex lg:gap-8 xl:gap-9" aria-label="Main navigation">
+          <nav className="mx-auto hidden items-center gap-6 min-[1100px]:flex lg:gap-8 xl:gap-9" aria-label="Main navigation">
             <Link href="/about" className={navClass(isAbout)} data-testid="link-nav-about">
               About Us
             </Link>
@@ -94,16 +100,16 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <div className="ml-auto flex shrink-0 items-center gap-2 md:ml-0">
+          <div className="ml-auto flex shrink-0 items-center gap-2 min-[1100px]:ml-0">
             <button
               onClick={() => goHomeSection('contact', isHome)}
-              className="hidden items-center gap-2 rounded-full bg-[#1e3d38] px-5 py-3 text-xs font-bold text-[#fff9ee] transition-colors hover:bg-[#274a44] md:flex"
+              className="hidden items-center gap-2 rounded-full bg-[#1e3d38] px-5 py-3 text-xs font-bold text-[#fff9ee] transition-colors hover:bg-[#274a44] min-[1100px]:flex"
               data-testid="button-header-contact"
             >
               Start a conversation <ArrowUpRight size={14} />
             </button>
             <button
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1e3d38] text-[#fff9ee] md:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1e3d38] text-[#fff9ee] min-[1100px]:hidden"
               onClick={() => setOpen((prev) => !prev)}
               aria-expanded={open}
               aria-controls="mobile-navigation"
@@ -116,7 +122,7 @@ export function SiteHeader() {
         </div>
 
         {open && (
-          <div className="absolute inset-x-0 top-full px-3 pb-3 pt-2 md:hidden">
+          <div className="absolute inset-x-0 top-full px-3 pb-3 pt-2 min-[1100px]:hidden">
             <nav
               id="mobile-navigation"
               className="ml-auto w-[min(17.5rem,calc(100%-0.25rem))] max-h-[min(70vh,28rem)] overflow-y-auto rounded-2xl border border-[#e0d1bd] bg-[#fff9ee] p-2 shadow-[0_18px_40px_rgba(49,62,54,0.18)]"
