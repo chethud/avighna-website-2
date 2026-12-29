@@ -1,3 +1,7 @@
+import { sendEnquiry } from './send-enquiry';
+import { Command } from 'cmdk';
+import { Check, ChevronDown, Search } from 'lucide-react';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import Privacy from '@/pages/privacy';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -411,6 +415,46 @@ type ProductProps = { onProduct: (product: string) => void };
 
 const products = [...ingredientGroups.flatMap(group => group.items.map(item => item.label)), 'XTENDRA 06'];
 
+function ProductPicker({ product, onProduct }: ProductProps & { product: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <input type="hidden" name="product" value={product} />
+      <PopoverTrigger asChild>
+        <button id="product" type="button" className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-sm">
+          {product || 'General enquiry'}
+          <ChevronDown size={16} className="shrink-0" />
+        </button>
+      </PopoverTrigger>
+      <PopoverContent aria-label="Choose a product" collisionPadding={12} className="z-[60] w-[var(--radix-popover-trigger-width)] rounded-xl border-[#ddd0bc] bg-[#fffcf7] p-0 text-[#1e3d38] shadow-lg">
+        <Command label="Search products" loop>
+          <div className="flex items-center gap-2 border-b border-[#ddd0bc] px-3">
+            <Search size={17} aria-hidden="true" />
+            <Command.Input placeholder="Search products…" autoComplete="off" className="min-w-0 flex-1 bg-transparent py-3 text-base outline-none" />
+          </div>
+          <Command.List className="max-h-[min(15rem,35dvh,calc(var(--radix-popover-content-available-height)-3.5rem))] overflow-y-auto overscroll-contain p-1 text-sm">
+            <Command.Empty className="p-3 text-center">No matching products. Try another name.</Command.Empty>
+            {['', ...products].map(name => (
+              <Command.Item
+                key={name}
+                value={name || 'General enquiry'}
+                onSelect={() => {
+                  onProduct(name);
+                  setOpen(false);
+                }}
+                className="flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 data-[selected=true]:bg-[#f4eadb]"
+              >
+                {name || 'General enquiry'}
+                {product === name && <Check size={16} className="shrink-0 text-[#cf5020]" />}
+              </Command.Item>
+            ))}
+          </Command.List>
+        </Command>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
 function Catalogue({ onProduct }: ProductProps) {
   return (
     <section id="catalogue" className="bg-[#f7f0e4] py-7 lg:py-12">
@@ -748,6 +792,7 @@ function Clients() {
   );
 }
 
+
 const officeWhatsApp = 'https://wa.me/917019477940';
 
 function enquiryUrl(data: FormData) {
@@ -766,6 +811,7 @@ function enquiryUrl(data: FormData) {
 }
 
 function Contact({ product, onProduct }: ProductProps & { product: string }) {
+  const [emailStatus, setEmailStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [consented, setConsented] = useState(false);
 
 
@@ -887,10 +933,28 @@ function Contact({ product, onProduct }: ProductProps & { product: string }) {
           <div className="relative z-10 pb-8 pt-2 sm:pb-10 lg:flex lg:h-full lg:items-center lg:justify-start lg:py-10 xl:pl-2 xl:pr-0">
             <div className="contact-form-card w-full rounded-[1.5rem] border border-[#eadfce] bg-[#fff9ee] p-5 shadow-[0_28px_60px_-28px_rgba(10,28,24,0.55)] sm:p-6 lg:max-w-[520px] lg:p-7">
                 <form
-                  onSubmit={(event) => {
+                  onChange={() => {
+                    if (emailStatus !== 'sending') setEmailStatus('idle');
+                  }}
+                  onSubmit={async (event) => {
                     event.preventDefault();
-                    if (!consented) return;
-                    window.location.assign(enquiryUrl(new FormData(event.currentTarget)));
+                    if (!consented || emailStatus === 'sending') return;
+                    const form = event.currentTarget;
+                    const data = new FormData(form);
+                    const submitter = (event.nativeEvent as SubmitEvent).submitter;
+                    const openChat = submitter?.getAttribute('value') === 'whatsapp';
+                    if (data.get('botcheck')) return;
+                    setEmailStatus('sending');
+                    try {
+                      await sendEnquiry(data);
+                      form.reset();
+                      onProduct('');
+                      setConsented(false);
+                      setEmailStatus('sent');
+                      if (openChat) window.location.assign(enquiryUrl(data));
+                    } catch {
+                      setEmailStatus('error');
+                    }
                   }}
                   className="space-y-3.5 text-[#1e3d38]"
                   data-testid="form-contact"
@@ -900,7 +964,7 @@ function Contact({ product, onProduct }: ProductProps & { product: string }) {
                       Get in touch
                     </h3>
                     <p className="mt-2 text-[13px] leading-5 text-[#68736b]">
-                      Review your details in WhatsApp, then tap Send to reach our office.
+                      Send an email enquiry or send it and continue to WhatsApp.
                     </p>
                   </div>
 
@@ -912,6 +976,7 @@ function Contact({ product, onProduct }: ProductProps & { product: string }) {
                       <input
                         id="name"
                         name="name"
+                        maxLength={254}
                         required
                         placeholder="Name"
                         className="w-full bg-transparent px-3.5 py-2.5 text-[14px] outline-none placeholder:text-[#ad9d89]"
@@ -929,6 +994,7 @@ function Contact({ product, onProduct }: ProductProps & { product: string }) {
                       <input
                         id="company"
                         name="company"
+                        maxLength={254}
                         required
                         placeholder="Company name"
                         className="w-full bg-transparent px-3.5 py-2.5 text-[14px] outline-none placeholder:text-[#ad9d89]"
@@ -946,6 +1012,7 @@ function Contact({ product, onProduct }: ProductProps & { product: string }) {
                       <input
                         id="email"
                         name="email"
+                        maxLength={254}
                         type="email"
                         required
                         placeholder="you@company.com"
@@ -959,16 +1026,7 @@ function Contact({ product, onProduct }: ProductProps & { product: string }) {
                   <div>
                     <label htmlFor="product" className="eyebrow text-[#8d6d4b]">Product</label>
                     <div className={fieldShell}>
-                      <select
-                        id="product"
-                        name="product"
-                        value={product}
-                        onChange={event => onProduct(event.target.value)}
-                        className="w-full min-w-0 bg-transparent px-3.5 py-2.5 text-[14px]"
-                      >
-                        <option value="">General enquiry</option>
-                        {products.map(name => <option key={name} value={name}>{name}</option>)}
-                      </select>
+                      <ProductPicker product={product} onProduct={onProduct} />
                     </div>
                   </div>
 
@@ -980,6 +1038,7 @@ function Contact({ product, onProduct }: ProductProps & { product: string }) {
                       <textarea
                         id="application"
                         name="application"
+                        maxLength={3000}
                         required
                         placeholder="Tell us about your product or application"
                         rows={3}
@@ -991,7 +1050,7 @@ function Contact({ product, onProduct }: ProductProps & { product: string }) {
                   </div>
 
                   <p className="text-[13px] leading-5 text-[#425951]">
-                    Continuing shares your name, company, work email, product and message with WhatsApp to prepare a draft. Avighna receives your message and phone number when you tap Send. Please leave out sensitive details.{' '}
+                    Both buttons send your enquiry to Avighna by email through Web3Forms. Continue to WhatsApp also opens a draft with these details. Tap Send in WhatsApp to share the chat message and your number. Closing the draft won’t cancel the email.{' '}
                     <a className="font-semibold underline" href="/privacy" target="_blank" rel="noopener noreferrer">Privacy notice</a>
                   </p>
                   <label className="flex cursor-pointer items-start gap-3 py-1 text-[13px] leading-5 text-[#425951]">
@@ -1003,16 +1062,30 @@ function Contact({ product, onProduct }: ProductProps & { product: string }) {
                       onChange={event => setConsented(event.target.checked)}
                       className="mt-0.5 size-4 shrink-0 cursor-pointer accent-[#1e3d38]"
                     />
-                    I agree to share these details with WhatsApp and Avighna so Avighna can respond to my enquiry.
+                    I agree to share my details with Avighna via Web3Forms and, if I choose to continue to chat, with WhatsApp.
                   </label>
+
+                  <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
+                    <button
+                      type="submit"
+                      value="email"
+                      disabled={!consented || emailStatus === 'sending'}
+                      className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1e3d38] text-sm font-bold text-[#fff9ee] disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                      <Mail size={16} />
+                      {emailStatus === 'sending' ? 'Sending…' : 'Send enquiry by email'}
+                    </button>
+                  {emailStatus === 'sent' && <p role="status" className="text-sm">Thank you. Your email enquiry was submitted.</p>}
+                  {emailStatus === 'error' && <p role="alert" className="text-sm text-red-800">We couldn’t confirm submission. Please try again or contact our office directly.</p>}
 
                   <button
                     type="submit"
-                    disabled={!consented}
+                    value="whatsapp"
+                    disabled={!consented || emailStatus === 'sending'}
                     className="group mt-0.5 flex disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#e2602c] text-sm font-bold text-[#fff9ee] shadow-[0_12px_28px_-12px_rgba(226,96,44,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d45524] hover:shadow-[0_18px_36px_-14px_rgba(226,96,44,0.85)]"
                     data-testid="button-submit-contact"
                   >
-                    Continue to WhatsApp
+                    {emailStatus === 'sending' ? 'Sending…' : 'Continue to WhatsApp'}
                     <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
                   </button>
 
@@ -1023,7 +1096,7 @@ function Contact({ product, onProduct }: ProductProps & { product: string }) {
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <Leaf size={12} strokeWidth={1.75} className="text-[#a89278]" />
-                      <a className="underline" href="mailto:ashita@avighnacs.in">Email us instead</a>
+                      <a className="underline" href="mailto:ashita@avighnacs.in">Open email app</a>
                     </span>
                   </div>
                 </form>
