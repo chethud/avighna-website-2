@@ -1,8 +1,7 @@
 import path from 'path';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import enquiry from './api/enquiry.mjs';
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig } from 'vite';
 
 import runtimeErrorOverlay from '@replit/vite-plugin-runtime-error-modal';
 
@@ -19,13 +18,6 @@ const basePath = process.env.BASE_PATH ?? '/';
 export default defineConfig({
   base: basePath,
   plugins: [
-    {
-      name: 'local-enquiry',
-      configureServer(server) {
-        process.env.WEB3FORMS_ACCESS_KEY = loadEnv(server.config.mode, process.cwd(), 'WEB3FORMS_').WEB3FORMS_ACCESS_KEY;
-        server.middlewares.use('/api/enquiry', enquiry);
-      },
-    },
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),

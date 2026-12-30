@@ -943,6 +943,10 @@ function Contact({ product, onProduct }: ProductProps & { product: string }) {
                     const form = event.currentTarget;
                     const data = new FormData(form);
                     if (data.get('botcheck')) return;
+                    if (emailStatus === 'error' && (event.nativeEvent as SubmitEvent).submitter?.getAttribute('value') === 'chat-only') {
+                      window.location.assign(enquiryUrl(data));
+                      return;
+                    }
                     setEmailStatus('sending');
                     try {
                       await sendEnquiry(data);
@@ -1074,15 +1078,17 @@ function Contact({ product, onProduct }: ProductProps & { product: string }) {
 
                   <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
                   {emailStatus === 'sent' && <p role="status" className="text-sm">Thank you. Your email enquiry was submitted.</p>}
-                  {emailStatus === 'error' && <p role="alert" className="text-sm text-red-800">We couldn’t confirm submission. Please try again or contact our office directly.</p>}
+                  {emailStatus === 'error' && <p role="alert" className="text-sm text-red-800">We couldn’t confirm the email. Continue without resending it, or{' '}
+                    <button type="submit" value="retry" className="font-semibold underline">retry email first</button>.</p>}
 
                   <button
                     type="submit"
                     disabled={!adult || !consented || emailStatus === 'sending'}
                     className="group mt-0.5 flex disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#e2602c] text-sm font-bold text-[#fff9ee] shadow-[0_12px_28px_-12px_rgba(226,96,44,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d45524] hover:shadow-[0_18px_36px_-14px_rgba(226,96,44,0.85)]"
+                    value={emailStatus === 'error' ? 'chat-only' : 'send'}
                     data-testid="button-submit-contact"
                   >
-                    {emailStatus === 'sending' ? 'Sending…' : 'Continue to WhatsApp'}
+                    {emailStatus === 'sending' ? 'Sending…' : emailStatus === 'error' ? 'Continue to WhatsApp only' : 'Continue to WhatsApp'}
                     <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
                   </button>
 

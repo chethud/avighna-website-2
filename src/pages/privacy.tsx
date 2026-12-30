@@ -26,7 +26,7 @@ export default function Privacy() {
           <h2>How the enquiry form works</h2>
           <p>We ask for your name, company and work email to identify your business and reply. Your product selection and description help us understand your requirements. Please provide only your own business contact details. Leave out health information, identity documents, financial details and confidential formulas.</p>
           <p>Continue to WhatsApp first sends the fields above through <a href="https://web3forms.com/privacy">Web3Forms</a> for delivery to ashita@avighnacs.in.</p>
-          <p>After Web3Forms accepts the enquiry, your browser includes these fields in a link sent to WhatsApp to prepare a draft. The link may remain in browser history. This website does not save the form in a database. Closing the draft does not cancel the email or undo the transfer to WhatsApp.</p>
+          <p>After Web3Forms accepts the enquiry or you choose the WhatsApp-only fallback, your browser includes these fields in a link sent to WhatsApp to prepare a draft. The link may remain in browser history. This website does not save the form in a database. Closing the draft does not cancel the email or undo the transfer to WhatsApp.</p>
           <p>If you tap Send, Avighna receives the message and your WhatsApp number. We use these details to respond and follow up on this enquiry. This consent does not cover promotional messages. See <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noreferrer">WhatsApp’s privacy policy</a> for its handling of data. You can instead email or call us directly.</p>
 
           <h2 id="retention">How long information is kept</h2>
@@ -37,7 +37,7 @@ export default function Privacy() {
           <p>This business enquiry form is for adults aged 18 or older. If you are under 18, please ask an adult to contact us using their own details. Do not include a child’s information. If a child’s details were submitted, a parent or guardian can <a href="#requests">request removal</a> using the approximate submission date. Please avoid sending the child’s information again.</p>
 
           <h2 id="cookies">Service providers and cookies</h2>
-          <p>Vercel hosts the form and processes submissions on our behalf. Our server forwards the enquiry fields to Web3Forms for email delivery. Web3Forms may use other providers for hosting, delivery and spam checks, including checking email addresses. WhatsApp receives the draft only if you choose the chat option. You can bypass Web3Forms by contacting our office directly.</p>
+          <p>Vercel hosts the website. Your browser sends the enquiry directly to Web3Forms for email delivery and spam checks. Web3Forms may use other providers for hosting, delivery and spam checks, including checking email addresses. WhatsApp receives the draft only if you choose the chat option. You can bypass Web3Forms by contacting our office directly.</p>
           <p>This website does not use advertising or analytics cookies. Our host, Vercel, processes connection information such as IP addresses and requested pages to deliver and protect the site. Your browser also contacts Google Fonts to load typefaces. These providers may process information outside India.</p>
           <p>You can block cookies or clear site data in your browser settings. External services manage their own cookies. See the privacy information from <a href="https://vercel.com/legal/privacy-policy">Vercel</a> and <a href="https://developers.google.com/fonts/faq/privacy">Google Fonts</a>.</p>
 
