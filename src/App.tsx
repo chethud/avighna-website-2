@@ -812,6 +812,7 @@ function enquiryUrl(data: FormData) {
 
 function Contact({ product, onProduct }: ProductProps & { product: string }) {
   const [emailStatus, setEmailStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [adult, setAdult] = useState(false);
   const [consented, setConsented] = useState(false);
 
 
@@ -938,7 +939,7 @@ function Contact({ product, onProduct }: ProductProps & { product: string }) {
                   }}
                   onSubmit={async (event) => {
                     event.preventDefault();
-                    if (!consented || emailStatus === 'sending') return;
+                    if (!adult || !consented || emailStatus === 'sending') return;
                     const form = event.currentTarget;
                     const data = new FormData(form);
                     const submitter = (event.nativeEvent as SubmitEvent).submitter;
@@ -949,6 +950,7 @@ function Contact({ product, onProduct }: ProductProps & { product: string }) {
                       await sendEnquiry(data);
                       form.reset();
                       onProduct('');
+                      setAdult(false);
                       setConsented(false);
                       setEmailStatus('sent');
                       if (openChat) window.location.assign(enquiryUrl(data));
@@ -1051,8 +1053,15 @@ function Contact({ product, onProduct }: ProductProps & { product: string }) {
 
                   <p className="text-[13px] leading-5 text-[#425951]">
                     Both buttons send your enquiry to Avighna by email through Web3Forms. Continue to WhatsApp also opens a draft with these details. Tap Send in WhatsApp to share the chat message and your number. Closing the draft won’t cancel the email.{' '}
-                    <a className="font-semibold underline" href="/privacy" target="_blank" rel="noopener noreferrer">Privacy notice</a>
+                    <a className="font-semibold underline" href="/privacy" target="_blank" rel="noopener noreferrer">Privacy notice</a> ·{' '}
+                    <a className="font-semibold underline" href="/privacy#requests" target="_blank" rel="noopener noreferrer">Withdraw consent or request deletion</a>
                   </p>
+                  <label className="flex cursor-pointer items-start gap-3 py-1 text-[13px] leading-5 text-[#425951]">
+                    <input type="checkbox" name="adult" required checked={adult}
+                      onChange={event => setAdult(event.target.checked)}
+                      className="mt-0.5 size-4 shrink-0 cursor-pointer accent-[#1e3d38]" />
+                    I am 18 or older and have not included a child’s personal details.
+                  </label>
                   <label className="flex cursor-pointer items-start gap-3 py-1 text-[13px] leading-5 text-[#425951]">
                     <input
                       type="checkbox"
@@ -1069,7 +1078,7 @@ function Contact({ product, onProduct }: ProductProps & { product: string }) {
                     <button
                       type="submit"
                       value="email"
-                      disabled={!consented || emailStatus === 'sending'}
+                      disabled={!adult || !consented || emailStatus === 'sending'}
                       className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1e3d38] text-sm font-bold text-[#fff9ee] disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       <Mail size={16} />
@@ -1081,7 +1090,7 @@ function Contact({ product, onProduct }: ProductProps & { product: string }) {
                   <button
                     type="submit"
                     value="whatsapp"
-                    disabled={!consented || emailStatus === 'sending'}
+                    disabled={!adult || !consented || emailStatus === 'sending'}
                     className="group mt-0.5 flex disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#e2602c] text-sm font-bold text-[#fff9ee] shadow-[0_12px_28px_-12px_rgba(226,96,44,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d45524] hover:shadow-[0_18px_36px_-14px_rgba(226,96,44,0.85)]"
                     data-testid="button-submit-contact"
                   >

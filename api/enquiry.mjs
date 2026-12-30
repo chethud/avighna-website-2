@@ -21,7 +21,7 @@ export default async function enquiry(req, res) {
     }
   }
   const {name, company, email, product, application, consent, botcheck} = body ?? {};
-  if (consent !== 'on' || botcheck ||
+  if (body.adult !== 'on' || consent !== 'on' || botcheck ||
       ![name, company, email, application].every(v => typeof v === 'string' && v.trim()) ||
       typeof product !== 'string' || !/^[^\s@]+@[^\s@]+$/.test(email) ||
       [name, company, email, product].some(v => v.length > 254) || application.length > 3000) return finish(400);
