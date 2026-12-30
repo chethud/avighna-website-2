@@ -25,8 +25,8 @@ export default function Privacy() {
           </nav>
           <h2>How the enquiry form works</h2>
           <p>We ask for your name, company and work email to identify your business and reply. Your product selection and description help us understand your requirements. Please provide only your own business contact details. Leave out health information, identity documents, financial details and confidential formulas.</p>
-          <p>Both submission buttons send the fields above through <a href="https://web3forms.com/privacy">Web3Forms</a> for delivery to ashita@avighnacs.in. The email-only option stops here.</p>
-          <p>When you choose Continue to WhatsApp, your browser includes these fields in a link sent to WhatsApp to prepare a draft. The link may remain in browser history. This website does not save the form in a database. Closing the draft does not cancel the email or undo the transfer to WhatsApp.</p>
+          <p>Continue to WhatsApp first sends the fields above through <a href="https://web3forms.com/privacy">Web3Forms</a> for delivery to ashita@avighnacs.in.</p>
+          <p>After Web3Forms accepts the enquiry, your browser includes these fields in a link sent to WhatsApp to prepare a draft. The link may remain in browser history. This website does not save the form in a database. Closing the draft does not cancel the email or undo the transfer to WhatsApp.</p>
           <p>If you tap Send, Avighna receives the message and your WhatsApp number. We use these details to respond and follow up on this enquiry. This consent does not cover promotional messages. See <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noreferrer">WhatsApp’s privacy policy</a> for its handling of data. You can instead email or call us directly.</p>
 
           <h2 id="retention">How long information is kept</h2>

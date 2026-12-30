@@ -942,8 +942,6 @@ function Contact({ product, onProduct }: ProductProps & { product: string }) {
                     if (!adult || !consented || emailStatus === 'sending') return;
                     const form = event.currentTarget;
                     const data = new FormData(form);
-                    const submitter = (event.nativeEvent as SubmitEvent).submitter;
-                    const openChat = submitter?.getAttribute('value') === 'whatsapp';
                     if (data.get('botcheck')) return;
                     setEmailStatus('sending');
                     try {
@@ -953,7 +951,7 @@ function Contact({ product, onProduct }: ProductProps & { product: string }) {
                       setAdult(false);
                       setConsented(false);
                       setEmailStatus('sent');
-                      if (openChat) window.location.assign(enquiryUrl(data));
+                      window.location.assign(enquiryUrl(data));
                     } catch {
                       setEmailStatus('error');
                     }
@@ -966,7 +964,7 @@ function Contact({ product, onProduct }: ProductProps & { product: string }) {
                       Get in touch
                     </h3>
                     <p className="mt-2 text-[13px] leading-5 text-[#68736b]">
-                      Send an email enquiry or send it and continue to WhatsApp.
+                      We’ll email your enquiry to our office, then open WhatsApp with your message ready to send.
                     </p>
                   </div>
 
@@ -1052,7 +1050,7 @@ function Contact({ product, onProduct }: ProductProps & { product: string }) {
                   </div>
 
                   <p className="text-[13px] leading-5 text-[#425951]">
-                    Both buttons send your enquiry to Avighna by email through Web3Forms. Continue to WhatsApp also opens a draft with these details. Tap Send in WhatsApp to share the chat message and your number. Closing the draft won’t cancel the email.{' '}
+                    Continuing sends your details through Web3Forms, even if you close the WhatsApp draft. Tap Send in WhatsApp to share your message and phone number.{' '}
                     <a className="font-semibold underline" href="/privacy" target="_blank" rel="noopener noreferrer">Privacy notice</a> ·{' '}
                     <a className="font-semibold underline" href="/privacy#requests" target="_blank" rel="noopener noreferrer">Withdraw consent or request deletion</a>
                   </p>
@@ -1071,25 +1069,15 @@ function Contact({ product, onProduct }: ProductProps & { product: string }) {
                       onChange={event => setConsented(event.target.checked)}
                       className="mt-0.5 size-4 shrink-0 cursor-pointer accent-[#1e3d38]"
                     />
-                    I agree to share my details with Avighna via Web3Forms and, if I choose to continue to chat, with WhatsApp.
+                    I agree to share my details with Avighna via Web3Forms and with WhatsApp to prepare my message.
                   </label>
 
                   <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
-                    <button
-                      type="submit"
-                      value="email"
-                      disabled={!adult || !consented || emailStatus === 'sending'}
-                      className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1e3d38] text-sm font-bold text-[#fff9ee] disabled:cursor-not-allowed disabled:opacity-60"
-                    >
-                      <Mail size={16} />
-                      {emailStatus === 'sending' ? 'Sending…' : 'Send enquiry by email'}
-                    </button>
                   {emailStatus === 'sent' && <p role="status" className="text-sm">Thank you. Your email enquiry was submitted.</p>}
                   {emailStatus === 'error' && <p role="alert" className="text-sm text-red-800">We couldn’t confirm submission. Please try again or contact our office directly.</p>}
 
                   <button
                     type="submit"
-                    value="whatsapp"
                     disabled={!adult || !consented || emailStatus === 'sending'}
                     className="group mt-0.5 flex disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#e2602c] text-sm font-bold text-[#fff9ee] shadow-[0_12px_28px_-12px_rgba(226,96,44,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d45524] hover:shadow-[0_18px_36px_-14px_rgba(226,96,44,0.85)]"
                     data-testid="button-submit-contact"
@@ -1102,10 +1090,6 @@ function Contact({ product, onProduct }: ProductProps & { product: string }) {
                     <span className="inline-flex items-center gap-1.5">
                       <MessageCircle size={12} strokeWidth={1.75} className="text-[#a89278]" />
                       WhatsApp +91 70194 77940
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Leaf size={12} strokeWidth={1.75} className="text-[#a89278]" />
-                      <a className="underline" href="mailto:ashita@avighnacs.in">Open email app</a>
                     </span>
                   </div>
                 </form>
